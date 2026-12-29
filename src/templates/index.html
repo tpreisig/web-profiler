@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+    <title>Web Profiler</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Outbound Webpage Visit Monitor</h1>
+        <p class="subtitle">Measures response duration and logs visits to file</p>
+    </div>
+    <div class="card">
+      <label for="targetUrl">Target Webpage URL:</label>
+      <div class="input-group">
+        <input type="url" id="targetUrl" required>
+        <button id="visitBtn">Visit Target Page</button>
+      </div>
+
+    
+</body>
+</html>

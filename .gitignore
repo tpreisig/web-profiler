@@ -2,3 +2,4 @@ certificates/
 */*.pem
 .env
 logs/
+__pycache__

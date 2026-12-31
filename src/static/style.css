@@ -44,3 +44,21 @@ button {
 }
 button:hover { background-color: #1d4ed8; }
 button:disabled { background-color: #94a3b8; cursor: not-allowed; }
+.result-box {
+  margin-top: 20px;
+  padding: 16px;
+  background-color: #f1f5f9;
+  border-radius: 6px;
+}
+.result-box.hidden { display: none; }
+.highlight { color: #16a34a; font-weight: bold; font-size: 1.1em; }
+pre {
+  background-color: #0f172a;
+  color: #75d4fd;
+  padding: 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  max-height: 300px;
+}

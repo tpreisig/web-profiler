@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 from flask import Flask, render_template, jsonify, request
-from utils.outbound_logger import logger, LOG_FILE, ROOT_DIR, visit_outbound_page
+from utils.outbound_logger import LOG_FILE, ROOT_DIR, visit_outbound_page
 from dotenv import load_dotenv
 
 load_dotenv()

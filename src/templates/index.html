@@ -1,23 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
-    <title>Web Profiler</title>
+  <meta charset="UTF-8">
+  <title>Outbound Webpage Visit & Duration Monitor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="container">
-        <h1>Outbound Webpage Visit Monitor</h1>
-        <p class="subtitle">Measures response duration and logs visits to file</p>
-    </div>
+  <div class="container">
+    <h1>Outbound Webpage Visit Monitor</h1>
+    <p class="subtitle">Measures response duration and logs visits to file</p>
+
     <div class="card">
       <label for="targetUrl">Target Webpage URL:</label>
       <div class="input-group">
-        <input type="url" id="targetUrl" required>
-        <button id="visitBtn">Visit Target Page</button>
+        <input type="url" id="targetUrl" value="{{ default_url }}" required>
+        <button id="visitBtn" onclick="performVisit()">Visit Target Page</button>
       </div>
 
-    
+      <!-- Result Panel -->
+      <div id="resultBox" class="result-box hidden">
+        <h3>Visit Results:</h3>
+        <p><strong>Timestamp:</strong> <span id="resTimestamp">-</span></p>
+        <p><strong>Duration:</strong> <span id="resDuration" class="highlight">-</span></p>
+        <p><strong>Status Code:</strong> <span id="resStatus">-</span></p>
+        <p><strong>Response Size:</strong> <span id="resSize">-</span></p>
+      </div>
+    </div>
+
+    <!-- Live Log View -->
+    <div class="card">
+      <h3>Recent Log Entries (logs/outbound_visits.log)</h3>
+      <pre id="logOutput">Fetching logs...</pre>
+    </div>
+  </div>
+
+  <script>
+    async function performVisit() {
+      const btn = document.getElementById('visitBtn');
+      const urlInput = document.getElementById('targetUrl');
+      const resultBox = document.getElementById('resultBox');
+
+      btn.disabled = true;
+      btn.textContent = 'Visiting...';
+
+      try {
+        const response = await fetch('/api/visit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ target_url: urlInput.value })
+        });
+
+        const data = await response.json();
+
+        resultBox.classList.remove('hidden');
+        document.getElementById('resTimestamp').textContent = data.timestamp;
+        document.getElementById('resDuration').textContent = `${data.duration_ms} ms`;
+        document.getElementById('resStatus').textContent = data.status_code + (data.error ? ` (${data.error})` : ' OK');
+        document.getElementById('resSize').textContent = `${data.size_bytes} bytes`;
+      } catch (err) {
+        alert('Request failed: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Visit Target Page';
+        loadLogs();
+      }
+    }
+
+    async function loadLogs() {
+      try {
+        const res = await fetch('/api/logs');
+        const data = await res.json();
+        document.getElementById('logOutput').textContent = data.logs.join('\n') || 'No logs yet.';
+      } catch (e) {
+        document.getElementById('logOutput').textContent = 'Failed to load logs.';
+      }
+    }
+
+    // Initial load
+    loadLogs();
+  </script>
 </body>
 </html>
